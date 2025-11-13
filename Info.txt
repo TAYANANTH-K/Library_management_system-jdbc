@@ -1,0 +1,63 @@
+This prjoject is about a library management system
+
+It has 2 modules admin and user
+
+admin -> admin has the control on the db, admin can perform crud operations in the database
+
+
+user -> if new user logged in means it will create up a new user data in the user table
+user can search for a book, get book list, return and borrow book
+
+sql codes:
+
+use eg;
+
+
+CREATE TABLE borrow (
+
+    user_id INT,
+    book_id INT,
+    borrow_date DATE,
+    FOREIGN KEY (user_id) REFERENCES user(s_no),
+    FOREIGN KEY (book_id) REFERENCES books(book_id)
+);
+
+ DELIMITER $$
+
+CREATE PROCEDURE makes(IN p_book_id INT)
+BEGIN
+    UPDATE  books
+    SET book_available = FALSE
+    WHERE book_id = p_book_id;
+END $$
+
+DELIMITER ;
+
+
+
+
+
+ DELIMITER $$
+
+CREATE PROCEDURE retu(IN p_book_id INT)
+BEGIN
+    UPDATE  books
+    SET book_available = TRUE
+    WHERE book_id = p_book_id;
+END $$
+
+DELIMITER ;
+
+DELIMITER $$
+
+CREATE PROCEDURE getid(IN p_email VARCHAR(100), OUT p_id INT)
+BEGIN
+    SELECT s_no INTO p_id
+    FROM user
+    WHERE email = p_email
+    LIMIT 1;
+END $$
+
+DELIMITER ;
+
+
